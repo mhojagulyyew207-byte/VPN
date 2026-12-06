@@ -1,24 +1,2 @@
-#profile-title: 💎TIMOX💎
-
-{
-  "remarks": "VPN",
-  "meta": {
-    "serverDescription": "TIMOX🚀"
-  },
-  "outbounds": [
-    {
-      "protocol": "shadowsocks",
-      "tag": "proxy",
-      "settings": {
-        "servers": [
-          {
-            "address": "93.174.164.248",
-            "port": 1080,
-            "method": "chacha20-ietf-poly1305",
-            "password": "iPodtMs4kWnMRC69yQTsdOYuNpdvyfVD"
-          }
-        ]
-      }
-    }
-  ]
-}
+#profile-title: TIMOX
+{"remarks":"VPN","meta":{"serverDescription":"TIMOX🚀"},"outbounds":[{"protocol":"shadowsocks","tag":"proxy","settings":{"servers":[{"address":"93.174.164.248","port":1080,"method":"chacha20-ietf-poly1305","password":"iPodtMs4kWnMRC69yQTsdOYuNpdvyfVD"}]}}]}
