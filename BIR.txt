@@ -1,4 +1,24 @@
 #profile-title: 💎TIMOX💎
 
-c3M6Ly9jaGFjaGEyMC1pZXRmLXBvbHkxMzA1OmlQb2R0TXM0a1duTVJDNjl5UVRzZE9ZdU5wZHZ5ZlZEQDk5My4xNzQuMTY0LjI0ODoxMDgwI1ZQTiUzRnNlcnZlckRlc2NyaXB0aW9uPVRJTU9Y
-c3M6Ly9jaGFjaGEyMC1pZXRmLXBvbHkxMzA1OmlQb2R0TXM0a1duTVJDNjl5UVRzZE9ZdU5wZHZ5ZlZEQDkzLjE3NC4xNjQuMjQ4OjEwODAjJUYwJTlGJTg3JUJBJUYwJTlGJTg3JUJGdXpiJTIwZ2FtZSUyMDIwLTUwbXM/c2VydmVyRGVzY3JpcHRpb249VkVsTlQxanduNXFB
+{
+  "remarks": "VPN",
+  "meta": {
+    "serverDescription": "TIMOX🚀"
+  },
+  "outbounds": [
+    {
+      "protocol": "shadowsocks",
+      "tag": "proxy",
+      "settings": {
+        "servers": [
+          {
+            "address": "93.174.164.248",
+            "port": 1080,
+            "method": "chacha20-ietf-poly1305",
+            "password": "iPodtMs4kWnMRC69yQTsdOYuNpdvyfVD"
+          }
+        ]
+      }
+    }
+  ]
+}
