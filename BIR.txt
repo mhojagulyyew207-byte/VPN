@@ -5,7 +5,5 @@
 #profile-web-page-url: https://timox-vpn.com
 #profile-update-interval: 1
 
-ss://chacha20-ietf-poly1305:16uQ2gX5KjkR3QUoeCFSkl9fsEc-92LF@176.53.254.216:1080#%F0%9F%87%B7%F0%9F%87%BA%CA%80%E1%B4%9Css%C9%AA%E1%B4%80%20%E2%80%A2%20%C9%A2%E1%B4%80%E1%B4%8D%E1%B4%87? serverDescription=8J+SjkdhbWXwn5KO
-ss://chacha20-ietf-poly1305:16uQ2gX5KjkR3QUoeCFSkl9fsEc-92LF@176.53.254.216:1080#%F0%9F%87%B9%F0%9F%87%B7%E1%B4%9B%E1%B4%9C%CA%80%E1%B4%8B%E1%B4%87%CA%8F%20%E2%80%A2%20%C9%A2%E1%B4%80%E1%B4%8D%E1%B4%87? serverDescription=8J+SjkdhbWXwn5KO
-vless://e2380ce1-94c4-49e5-8bc4-3616f0444064@176.53.254.216:443?encryption=mlkem768x25519plus.native.0rtt.mDC__VPZQQAD3ZpPjvab2V33Hz1EmcJn6pm9l7bKmjk&security=none&type=tcp&headerType=none#%F0%9F%87%A9%F0%9F%87%AA%C9%A2%E1%B4%87%CA%80%E1%B4%8D%E1%B4%80%C9%B4%CA%8F%20%E2%80%A2%20%E1%B4%9B%C9%AA%E1%B4%8B%E1%B4%9B%E1%B4%8F%E1%B4%8B?serverDescription=8J+SjlRva/Cfko4=
 vless://e2380ce1-94c4-49e5-8bc4-3616f0444064@176.53.254.216:443?encryption=mlkem768x25519plus.native.0rtt.mDC__VPZQQAD3ZpPjvab2V33Hz1EmcJn6pm9l7bKmjk&security=none&type=tcp&headerType=none#%F0%9F%87%BA%F0%9F%87%B8%E1%B4%80%E1%B4%8D%E1%B4%87%CA%80%C9%AA%E1%B4%84%E1%B4%80%20%E2%80%A2%20%CA%8F%E1%B4%8F%E1%B4%9C%E1%B4%9B%E1%B4%9C%CA%99%E1%B4%87? serverDescription=8J+SjllvdVR1YmXwn5KO
+c3M6Ly9ZMmhKYVlIYUpvWVdWa1pYUmxibTVsTVRNeE5UcHBUVUc5a2xNek5HUmtaVkpNU1RnM2VYRlFjMkZSWm5WTmNHVnllWldWUkE9PUBjOTMuMTc0LjE2NC4yNDg6MTA4MCFWUE4/c2VydmVyRGVzY3JpcHRpb249VElNT1g=
