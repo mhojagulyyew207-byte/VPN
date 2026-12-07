@@ -1,2 +1,44 @@
 #profile-title: TIMOX
-{"remarks":"VPN","meta":{"serverDescription":"TIMOX🚀"},"outbounds":[{"protocol":"shadowsocks","tag":"proxy","settings":{"servers":[{"address":"93.174.164.248","port":1080,"method":"chacha20-ietf-poly1305","password":"iPodtMs4kWnMRC69yQTsdOYuNpdvyfVD"}]}}]}
+
+[
+  {
+    "remarks": "FlyVPN Франция",
+    "meta": {
+      "serverDescription": "Париж"
+    },
+    "log": { "loglevel": "warning" },
+    "inbounds": [],
+    "outbounds": [
+      {
+        "tag": "proxy",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "1.2.3.4",
+              "port": 443,
+              "users": [
+                {
+                  "id": "uuid-buraya",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "yahoo.com",
+            "fingerprint": "chrome",
+            "publicKey": "pbk-buraya",
+            "shortId": "sid-buraya"
+          }
+        }
+      }
+    ]
+  }
+]
+
