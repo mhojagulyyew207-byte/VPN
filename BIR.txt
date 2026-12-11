@@ -1,44 +1,16 @@
-#profile-title: TIMOX
 
-[
-  {
-    "remarks": "FlyVPN Франция",
-    "meta": {
-      "serverDescription": "Париж"
-    },
-    "log": { "loglevel": "warning" },
-    "inbounds": [],
-    "outbounds": [
-      {
-        "tag": "proxy",
-        "protocol": "vless",
-        "settings": {
-          "vnext": [
-            {
-              "address": "1.2.3.4",
-              "port": 443,
-              "users": [
-                {
-                  "id": "uuid-buraya",
-                  "encryption": "none",
-                  "flow": "xtls-rprx-vision"
-                }
-              ]
-            }
-          ]
-        },
-        "streamSettings": {
-          "network": "tcp",
-          "security": "reality",
-          "realitySettings": {
-            "serverName": "yahoo.com",
-            "fingerprint": "chrome",
-            "publicKey": "pbk-buraya",
-            "shortId": "sid-buraya"
-          }
-        }
-      }
-    ]
-  }
-]
+#profile-title: TIMOX VPN
+#profile-update-interval: 6
+#subscription-ping-onopen-enabled: 1
+#hide-vpn-icon: 0
+#support-url: https://t.me/example
+#profile-web-page-url: https://example.com
+#announce: Welcome to TIMOX VPN
+#sub-info-text: TIMOX VPN subscription
+#sub-expire: 1
+#no-limit-enabled: 0
+#no-limit-xhttp-enabled: 0
+#subscription-always-hwid-enable: 1
 
+ss://YOUR_OWN_SERVER_LINK
+vless://YOUR_OWN_SERVER_LINK
