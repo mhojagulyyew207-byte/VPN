@@ -1,232 +1,248 @@
+
 <!DOCTYPE html>
 <html lang="tk">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080b12">
-  <title>TIMOX PANEL | Info</title>
-  <style>
-    :root {
-      --bg: #080b12;
-      --bg2: #101722;
-      --panel: rgba(18, 23, 33, .88);
-      --panel-border: rgba(160, 184, 215, .13);
-      --text: #f1f5fb;
-      --muted: #aab5c5;
-      --blue: #8bb8e8;
-      --blue2: #42698f;
-      --shadow: 0 18px 55px rgba(0, 0, 0, .38);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0; min-height: 100vh; color: var(--text);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-      background:
-        radial-gradient(ellipse at 18% 0%, rgba(76, 101, 132, .12), transparent 42%),
-        linear-gradient(145deg, var(--bg), var(--bg2) 60%, #05070b);
-      overflow-x: hidden; transition: background .35s, color .35s;
-    }
-    #snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; opacity: .7; }
-    .page { position: relative; z-index: 1; width: min(920px, 92%); margin: auto; padding: 22px 0 58px; }
-    header { display: flex; justify-content: flex-end; min-height: 46px; }
-    .mode {
-      border: 1px solid var(--panel-border); color: var(--text); background: var(--panel);
-      border-radius: 999px; padding: 10px 15px; font-weight: 750; cursor: pointer;
-      backdrop-filter: blur(12px); box-shadow: var(--shadow);
-    }
-    .hero { text-align: center; padding: 25px 0 27px; }
-    .brand-mark {
-      width: 88px; height: 88px; margin: 0 auto 13px; border-radius: 24px;
-      display: grid; place-items: center; color: #e6edf7; font-size: 56px; font-weight: 900;
-      background: linear-gradient(145deg, #172333, #080b12 75%);
-      border: 1px solid rgba(147, 177, 213, .42);
-      box-shadow: 0 0 0 7px rgba(135, 163, 195, .045), 0 0 30px rgba(94, 124, 160, .12);
-      text-shadow: 0 0 18px rgba(164, 195, 230, .32);
-    }
-    .domain { color: var(--blue); font-weight: 850; letter-spacing: .5px; font-size: clamp(17px, 3.7vw, 23px); }
-    .intro-link { display: inline-block; margin-top: 17px; color: var(--text); text-decoration: none; font-weight: 800; }
-    .intro-link:hover { color: var(--blue); }
-    .content { display: grid; gap: 17px; }
-    .card {
-      background: var(--panel); border: 1px solid var(--panel-border); border-radius: 21px;
-      padding: clamp(19px, 4vw, 28px); box-shadow: var(--shadow); backdrop-filter: blur(15px);
-    }
-    h2 { margin: 0 0 17px; color: var(--blue); font-size: clamp(16px, 3.6vw, 24px); letter-spacing: .15px; font-weight: 900; }
-    .premium-heading { white-space: nowrap; font-size: clamp(13px, 3.15vw, 23px); letter-spacing: 0; }
-    .heading-icon {
-      display: inline-grid; place-items: center; width: 25px; height: 25px;
-      margin-right: 5px; vertical-align: -3px; border-radius: 8px;
-      color: #d9eaff; font-size: 16px; font-weight: 900;
-      background: linear-gradient(145deg, #455c78, #1b293a);
-      border: 1px solid rgba(178, 204, 235, .3);
-      box-shadow: inset 0 1px rgba(255,255,255,.12), 0 3px 10px rgba(0,0,0,.22);
-    }
-    .free-icon {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 24px; height: 24px; margin-left: 7px; border-radius: 50%;
-      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2);
-      color: #dbe7ff; font-size: 15px; font-weight: 800; vertical-align: middle;
-    }
-    .vpn-list { display: grid; gap: 13px; }
-    .vpn-line { display: flex; align-items: flex-start; gap: 12px; line-height: 1.65; }
-    .vpn-num {
-      flex: 0 0 28px; height: 28px; display: grid; place-items: center;
-      border-radius: 9px; color: #f2f6fb; font-size: 13px; font-weight: 900;
-      background: linear-gradient(145deg, #394b61, #202b3a);
-      border: 1px solid rgba(170,190,215,.22);
-    }
-    .lines, .steps { display: grid; gap: 12px; }
-    .line { display: flex; align-items: flex-start; gap: 11px; line-height: 1.65; font-size: 16px; }
-    .tick { flex: 0 0 auto; color: #55c99b; font-size: 19px; }
-    .step { display: flex; gap: 12px; align-items: flex-start; line-height: 1.65; }
-    .step-num {
-      flex: 0 0 28px; height: 28px; display: grid; place-items: center; border-radius: 9px;
-      background: linear-gradient(145deg, #394b61, #202b3a); border: 1px solid rgba(170,190,215,.22);
-      color: #f2f6fb; font-size: 13px; font-weight: 900; box-shadow: inset 0 1px rgba(255,255,255,.1);
-    }
-    .trial {
-      display: inline; margin: 0; padding: 0; border: 0; border-radius: 0;
-      background: none; color: var(--text); font-weight: 950; letter-spacing: .25px;
-    }
-    .prices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
-    .price {
-      position: relative; overflow: hidden; min-height: 112px; padding: 17px 13px;
-      border-radius: 16px; border: 1px solid rgba(150, 176, 207, .2);
-      background: linear-gradient(145deg, rgba(41, 52, 68, .76), rgba(15, 20, 29, .88));
-      display: flex; flex-direction: column; justify-content: center; gap: 7px;
-      box-shadow: inset 0 1px rgba(255,255,255,.045);
-    }
-    .period { color: var(--muted); font-size: 13px; font-weight: 750; }
-    .amount { font-size: clamp(21px, 4.7vw, 28px); font-weight: 950; color: var(--text); white-space: nowrap; }
-    .amount small { font-size: 13px; color: var(--muted); }
-    .discount {
-      position: absolute; top: 10px; right: 10px; z-index: 2;
-      padding: 5px 8px; border-radius: 6px;
-      background: #25251f; border: 1px solid rgba(255, 211, 77, .42);
-      color: #ffd34d; font-size: 9px; font-weight: 950; letter-spacing: .2px;
-      white-space: nowrap; text-shadow: 0 0 8px rgba(255, 211, 77, .2);
-    }
-    .enter-wrap { text-align: center; padding-top: 23px; }
-    .enter {
-      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-      min-width: 220px; padding: 15px 25px; border-radius: 14px; border: 1px solid rgba(175,198,225,.28);
-      color: #fff; text-decoration: none; font-weight: 900; letter-spacing: .3px;
-      background: linear-gradient(135deg, #26384d, #111a27);
-      box-shadow: 0 10px 30px rgba(0,0,0,.3); transition: transform .2s, filter .2s;
-    }
-    .enter:hover { transform: translateY(-2px); filter: brightness(1.18); }
-    @media (min-width: 700px) {
-      .content { grid-template-columns: 1fr 1fr; align-items: stretch; }
-      .content .wide { grid-column: 1 / -1; }
-    }
-    @media (max-width: 390px) {
-      .prices { gap: 7px; }
-      .price { padding: 15px 9px; min-height: 103px; }
-      .period { font-size: 12px; }
-      .discount { font-size: 8px; right: 5px; top: 6px; }
-      .line, .step { font-size: 14px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
+<title>TIMOX VPN Creator</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d18;color:#eaf3ff;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px 18px;background:#101b2d;
+ border-bottom:1px solid #26374e;
+ display:flex;align-items:center;gap:12px;
+}
+.logo{
+ background:#123b55;color:#39c5ff;
+ padding:12px;border-radius:12px;font-size:23px
+}
+header h2{margin:0;font-size:20px}
+header small{color:#8da7c0}
+main{max-width:750px;margin:25px auto;padding:15px}
+.hero{text-align:center;margin-bottom:25px}
+.hero h1{font-size:29px;color:#39c5ff}
+.hero p{color:#94a9bf;line-height:1.6}
+.card{
+ background:#101b2d;border:1px solid #26374e;
+ border-radius:15px;padding:20px;margin-bottom:18px;
+}
+h3{color:#39c5ff;margin-top:0}
+label{display:block;margin:15px 0 7px;color:#c9d9e9}
+input,textarea,select{
+ width:100%;padding:13px;border-radius:9px;
+ border:1px solid #31445e;background:#080f1d;
+ color:white;font-size:14px;outline:none;
+}
+input:focus,textarea:focus{border-color:#39c5ff}
+textarea{min-height:100px;resize:vertical}
+button{
+ border:0;border-radius:9px;padding:13px 17px;
+ font-size:14px;font-weight:bold;cursor:pointer;
+}
+.primary{background:#159ed5;color:white}
+.secondary{background:#20344d;color:#eaf3ff}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.actions button{flex:1}
+#output{
+ min-height:180px;font-family:monospace;
+ line-height:1.6;white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+.note{font-size:12px;color:#91a6bd;line-height:1.6}
+footer{text-align:center;color:#71869d;padding:25px}
+</style>
 </head>
+
 <body>
-  <canvas id="snow" aria-hidden="true"></canvas>
-  <main class="page">
-    <header></header>
 
-    <section class="hero">
-      <div class="brand-mark" aria-label="T logo">T</div>
-      <div class="domain">info.timox-panel.xyz.ci</div>
-    </section>
+<header>
+ <div class="logo">◆</div>
+ <div>
+  <h2>TIMOX VPN</h2>
+  <small>SUBSCRIPTION CREATOR</small>
+ </div>
+</header>
 
-    <section class="content">
-      <article class="card">
-        <h2><span class="heading-icon" aria-hidden="true">ℹ</span>PANEL NÄME ETÝÄR?</h2>
-        <div class="lines">
-          <div class="line"><span class="tick">✓</span><span>Panel Happ VPN patpiska ýasap berýar</span></div>
-          <div class="line"><span class="tick">✓</span><span>Panelimizde 1 günlük mugt barlama testi bar</span></div>
-        </div>
-      </article>
+<main>
+ <div class="hero">
+  <h1>VPN Creator</h1>
+  <p>Öz VPN abunalyk konfigurasiýaňy döred!</p>
+ </div>
 
-      <article class="card">
-        <h2><span class="free-icon" aria-hidden="true">FREE</span>NÄDIP MUGT BARLAMALY?</h2>
-        <div class="steps">
-          <div class="step"><span class="step-num">1</span><span>Panelde täze hasap açýaň</span></div>
-          <div class="step"><span class="step-num">2</span><span>Abunalyk döret düwmesine basýaň</span></div>
-          <div class="step"><span class="step-num">3</span><span><span class="trial">1 GÜNLÜK MUGT SYNAG</span> düwmesine basyp 1 gün ýagny 24 sagatlap öçmeýän VPN patpiska ýasap bilýäňiz <span class="tick">✓</span></span></div>
-        </div>
-      </article>
+ <section class="card">
+  <h3>01. Profil sazlamalary</h3>
 
-      <article class="card wide">
-        <h2>🛡 VPN'MYŇ ÝAGDAÝY</h2>
-        <div class="vpn-list">
-          <div class="vpn-line"><span class="vpn-num">1</span><span>24/7 goldag - öçäýen ýagdaýynda azyndan 1 sagat içinde işlap başlaýar</span></div>
-          <div class="vpn-line"><span class="vpn-num">2</span><span>pubg üçin 2x igravoy kodlar bar biri 20-60ms biri 100ms - stabil</span></div>
-          <div class="vpn-line"><span class="vpn-num">3</span><span>YouTube, TikTok doňman açýar</span></div>
-        </div>
-      </article>
+  <label>Abunalyk ady</label>
+  <input id="title" value="TIMOX VPN">
 
-      <article class="card wide">
-        <h2 class="premium-heading">🛒ABUNALYK BAHALARY - PREMIUM</h2>
-        <div class="prices">
-          <div class="price">
-            <span class="discount">40% INDIRIM</span>
-            <span class="period">1 günlük</span>
-            <span class="amount">3 <small>TMT</small></span>
-          </div>
-          <div class="price">
-            <span class="period">1 hepde</span>
-            <span class="amount">10 <small>TMT</small></span>
-          </div>
-          <div class="price">
-            <span class="period">1 aý</span>
-            <span class="amount">20 <small>TMT</small></span>
-          </div>
-        </div>
-      </article>
-    </section>
+  <label>Täzelenme aralygy (sagat)</label>
+  <input id="interval" type="number" min="1" value="6">
 
-    <div class="enter-wrap">
-      <a class="enter" href="https://timox-panel.lovable.app" target="_blank" rel="noopener noreferrer">PANELE GIRIŞ <span aria-hidden="true">↗</span></a>
-    </div>
-  </main>
+  <label>Goldaw Telegram salgysy</label>
+  <input id="support" placeholder="https://t.me/username">
 
-  <script>
-    // Yuwaş we ýeňil gar animasiýasy
-    const canvas = document.getElementById('snow');
-    const ctx = canvas.getContext('2d');
-    let flakes = [], width = 0, height = 0, dpr = 1;
+  <label>Bildiriş</label>
+  <input id="announce" placeholder="Hoş geldiňiz!">
+ </section>
 
-    function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth; height = window.innerHeight;
-      canvas.width = width * dpr; canvas.height = height * dpr;
-      canvas.style.width = width + 'px'; canvas.style.height = height + 'px';
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.min(115, Math.max(45, Math.floor(width / 9)));
-      flakes = Array.from({ length: count }, () => ({
-        x: Math.random() * width, y: Math.random() * height,
-        r: Math.random() * 2 + .65, speed: Math.random() * .9 + .3,
-        drift: (Math.random() - .5) * .45, alpha: Math.random() * .5 + .2
-      }));
-    }
-    function drawSnow() {
-      ctx.clearRect(0, 0, width, height);
-      for (const f of flakes) {
-        ctx.beginPath(); ctx.fillStyle = `rgba(231, 240, 250, ${f.alpha})`;
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
-        f.y += f.speed; f.x += f.drift + Math.sin(f.y * .008) * .2;
-        if (f.y > height + 5) { f.y = -5; f.x = Math.random() * width; }
-        if (f.x > width + 5) f.x = -5;
-        if (f.x < -5) f.x = width + 5;
-      }
-      requestAnimationFrame(drawSnow);
-    }
-    window.addEventListener('resize', resize);
-    resize(); drawSnow();
-  </script>
+ <section class="card">
+  <h3>02. Serwer konfigurasiýasy</h3>
+
+  <label>Serwer salgylary (her setirde bir sany)</label>
+  <textarea id="servers" placeholder="ss://...&#10;vless://..."></textarea>
+
+  <p class="note">
+   Diňe özüňe degişli ýa-da ulanmaga rugsadyň bolan serwer salgylaryny goş.
+  </p>
+ </section>
+
+ <section class="card">
+  <h3>03. Goşmaça parametrler</h3>
+
+  <label>Subscription maglumatlary (islege görä)</label>
+  <input id="userinfo" placeholder="upload=0; download=0; total=0; expire=0">
+
+  <label>Goşmaça Happ görkezmeleri</label>
+  <textarea id="custom" placeholder="#support-url: https://t.me/example"></textarea>
+
+  <p class="note">
+   Bu ýere diňe Happ tarapyndan goldanylýandygy belli bolan görkezmeleri ýaz.
+   Nädogry parametrler işlemezligi mümkin.
+  </p>
+ </section>
+
+ <section class="card">
+  <h3>04. Netije</h3>
+
+  <label>Format saýla</label>
+  <select id="format">
+   <option value="subscription">Subscription Text</option>
+   <option value="json">JSON Metadata</option>
+  </select>
+
+  <div class="actions">
+   <button class="primary" onclick="generate()">Döret</button>
+   <button class="secondary" onclick="copyResult()">Göçür</button>
+   <button class="secondary" onclick="downloadResult()">Ýatda sakla</button>
+  </div>
+
+  <label>Taýýar netije</label>
+  <textarea id="output" readonly placeholder="Netije şu ýerde peýda bolar..."></textarea>
+  <p class="note" id="status">Taýýar konfigurasiýa garaşylýar.</p>
+ </section>
+
+ <section class="card">
+  <h3>Üns ber!</h3>
+  <p class="note">
+   JSON Metadata saýlanylanda çykýan faýl Happ-iň taýýar Xray
+   konfigurasiýasy däldir. Ol diňe maglumatlary JSON görnüşinde saklaýar.
+   Subscription Text bolsa Happ-iň goldaýan formatynda bolmalydyr.
+   Bu sahypa abunalyk hostingini ýa-da HTTPS linkini özbaşdak döretmeýär.
+  </p>
+ </section>
+</main>
+
+<footer>
+ TIMOX VPN Creator © 2026
+</footer>
+
+<script>
+function generate(){
+ const title=document.getElementById("title").value.trim();
+ const interval=document.getElementById("interval").value;
+ const support=document.getElementById("support").value.trim();
+ const announce=document.getElementById("announce").value.trim();
+ const userinfo=document.getElementById("userinfo").value.trim();
+ const custom=document.getElementById("custom").value.trim();
+
+ const servers=document.getElementById("servers").value
+ .split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+
+ const format=document.getElementById("format").value;
+ let result="";
+
+ if(!title){
+  alert("Abunalyk adyny ýaz!");
+  return;
+ }
+
+ if(format==="subscription"){
+  result="#profile-title: "+title+"\n";
+
+  if(interval && Number(interval)>0)
+   result+="#profile-update-interval: "+interval+"\n";
+
+  if(support)
+   result+="#support-url: "+support+"\n";
+
+  if(announce)
+   result+="#announce: "+announce+"\n";
+
+  if(userinfo)
+   result+="#subscription-userinfo: "+userinfo+"\n";
+
+  if(custom) result+=custom+"\n";
+
+  if(servers.length) result+="\n"+servers.join("\n");
+ }else{
+  result=JSON.stringify({
+   name:title,
+   update_interval_hours: Number(interval)||null,
+   support_url:support||null,
+   announce:announce||null,
+   subscription_userinfo:userinfo||null,
+   custom_directives:custom?
+    custom.split(/\r?\n/).filter(Boolean):[],
+   servers:servers
+  },null,2);
+ }
+
+ document.getElementById("output").value=result;
+ document.getElementById("status").textContent=
+  "Netije taýýar. Format: "+format;
+}
+
+async function copyResult(){
+ const output=document.getElementById("output");
+ if(!output.value){
+  alert("Ilki konfigurasiýa döret!");
+  return;
+ }
+ try{
+  await navigator.clipboard.writeText(output.value);
+  document.getElementById("status").textContent="Göçürildi!";
+ }catch(e){
+  output.select();
+  document.execCommand("copy");
+  document.getElementById("status").textContent="Göçürildi!";
+ }
+}
+
+function downloadResult(){
+ const output=document.getElementById("output");
+ if(!output.value){
+  alert("Ilki konfigurasiýa döret!");
+  return;
+ }
+ const format=document.getElementById("format").value;
+ const ext=format==="json"?"json":"txt";
+ const blob=new Blob([output.value],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="timox-config."+ext;
+ a.click();
+ URL.revokeObjectURL(url);
+}
+</script>
+
 </body>
 </html>
+
+HTML
